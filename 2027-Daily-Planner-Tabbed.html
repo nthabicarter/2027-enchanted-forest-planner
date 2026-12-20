@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 Daily Planner</title>
+<meta name="claude:search" content="An interactive 2027 daily planner laid out like a tabbed paper planner, with section tabs down the left and month tabs down the right. You type straight into daily pages, monthly calendars, goals, vision boards, finance, reading and travel trackers, reflections and notes, and every page can be printed, saved as a PDF or backed up. Soft sage green and cream with botanical line drawings, like a digital planner for GoodNotes in web form.">
+<meta name="theme-color" content="#EEEBE3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027 Planner">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F7F3EA'/%3E%3Cpath d='M18 46 Q32 30 46 18' stroke='%238B9D83' stroke-width='2.5' fill='none'/%3E%3Cpath d='M28 36 C22 30 16 32 14 36 C20 40 25 39 28 36Z M36 28 C38 20 44 18 48 20 C46 26 41 29 36 28Z M33 31 C28 24 30 18 33 15 C37 20 36 26 33 31Z' fill='%23C7D2BE' stroke='%235C6E56'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#EEEBE3;--paper:#FFFEFB;--cream:#F7F3EA;--cream2:#FBF9F4;--ink:#3D413A;--ink2:#262A24;--mut:#8A877E;--line:#DAD2C2;--faint:#E8E2D6;--sage:#8B9D83;--sd:#5C6E56;--sl:#C7D2BE;--sll:#E4EADF;--beige:#D9CDB8;--bd:#A89679;--petal:#EADFCB;
+ --serif:"Crimson Text",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root,:root[data-theme],html,body{color-scheme:light!important}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:14px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,textarea,select{background:transparent;border:0;outline:0;border-radius:0;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#B9B3A6}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;max-width:1280px;margin:0 auto;padding:22px 10px 30px;gap:0}
+.tabs{display:flex;flex-direction:column;gap:5px;padding-top:70px}
+.tabs a{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-decoration:none;font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--tc);height:clamp(48px,calc((100vh - 200px)/9),76px);width:40px;transition:width .15s}
+.ltabs{align-items:flex-end}.ltabs a{border-radius:9px 0 0 9px;transform:rotate(180deg);border-radius:0 9px 9px 0}
+.rtabs{align-items:flex-start}.rtabs a{border-radius:0 9px 9px 0;height:clamp(32px,calc((100vh - 200px)/12),54px);letter-spacing:.1em}
+.tabs a:hover{filter:brightness(.96)}
+.tabs a[aria-current]{background:var(--sage);color:#fff;width:48px;font-weight:600}
+.page{background:var(--paper);border-radius:10px;box-shadow:0 1px 0 #E6E1D6,0 22px 44px -26px #3D413A55,0 3px 10px -6px #3D413A33;padding:30px 40px 30px;min-height:calc(100vh - 52px);position:relative;display:flex;flex-direction:column}
+#app{flex:1}#app.wait{pointer-events:none;opacity:.6}
+.mtabs{display:none}
+.tools{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid var(--faint)}
+.tools .sv{margin-right:auto;font-size:12.5px;color:var(--mut)}.tools .sv.err{color:#A0522D;font-weight:600}
+.tb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.tb:hover{border-color:var(--sage)}.tb svg{width:14px;height:14px}
+.tb.p{background:var(--sage);border-color:var(--sage);color:#fff}
+#tip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--sd);color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;z-index:40;display:none;max-width:min(92vw,560px);text-align:center;box-shadow:0 8px 24px #0003}
+@media(max-width:980px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding:0 0 20px}
+ .ltabs,.rtabs{display:none}
+ .mtabs{display:flex;position:sticky;top:0;z-index:20;background:var(--desk);overflow-x:auto;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+ .mtabs::-webkit-scrollbar{display:none}
+ .mtabs a{flex:none;text-decoration:none;font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:99px;background:var(--tc)}
+ .mtabs a[aria-current]{background:var(--sage);color:#fff}
+ .page{border-radius:0;padding:20px 16px 24px;min-height:100vh;box-shadow:none}
+}
+</style>
+<nav class="mtabs" id="mt" aria-label="Planner sections"></nav>
+<div class="wrap">
+ <nav class="tabs ltabs" id="lt" aria-label="Planner sections"></nav>
+ <main class="page">
+  <div id="app"><p style="font:italic 20px var(--serif);color:var(--mut)">Opening your planner…</p></div>
+  <div class="tools">
+   <span class="sv" id="sv" role="status"></span>
+   <button class="tb" data-act="print"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 6V2h8v4M4 12H2.5V6.5h11V12H12M4 9.5h8V14H4z"/></svg>Print this page</button>
+   <button class="tb" data-act="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5.5L12 4v10.5H4zM9.5 1.5V4H12M6 8h4M6 10.5h4"/></svg>Save as PDF</button>
+   <button class="tb p" data-act="dl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v8m-3.5-3L8 10.5 11.5 7M3 13.5h10"/></svg>Download my planner</button>
+  </div>
+ </main>
+ <nav class="tabs rtabs" id="rt" aria-label="Months"></nav>
+</div>
+<div id="tip" role="status"></div>
+<div id="dlg"></div>
+
+<style>
+/* page header */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--beige);position:relative}
+.hd .lab{font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sd);margin-bottom:6px}
+.hd h1{font-size:clamp(32px,4.2vw,44px);color:var(--ink2)}
+.hd .sub{font:italic 17px var(--serif);color:var(--mut);margin-left:10px}
+.hd .meta{font-size:12.5px;color:var(--mut);margin-top:8px}.hd .meta em{font:italic 16px var(--serif);color:var(--sd);margin-left:8px}
+.hd .hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}@media(max-width:620px){.hd .deco{display:none}.hd .hr{margin-left:0;align-items:flex-start}.chips{justify-content:flex-start}}
+.hd .deco{width:120px;height:54px;margin:-14px -6px -6px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;background:var(--sll);color:var(--sd);text-decoration:none;font:500 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sl)}.chip[aria-current]{background:var(--sage);color:#fff}
+.chip.n{min-width:30px;justify-content:center;padding:0 8px;letter-spacing:0}
+select.chip{padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--sd) 50%),linear-gradient(135deg,var(--sd) 50%,transparent 50%);background-position:calc(100% - 14px) 13px,calc(100% - 9px) 13px;background-size:5px 5px;background-repeat:no-repeat}
+/* layout grids */
+.g{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.sall{grid-column:1/-1}
+@media(max-width:980px){.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.s3{grid-column:1/-1}}
+@media(max-width:620px){.g2,.g4{grid-template-columns:minmax(0,1fr)}.s2{grid-column:1/-1}}
+/* panels */
+.box{background:var(--cream);border-radius:9px;padding:13px 15px 15px;display:flex;flex-direction:column}
+.box>h3{font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sd);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.box>h3 small{font:italic 14px var(--serif);letter-spacing:0;text-transform:none;color:var(--mut)}
+.box.w{background:var(--cream2);border:1px solid var(--faint)}
+/* fields */
+.ln{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);min-height:31px}
+.ln input,.ln select{flex:1;min-height:30px;padding:2px 2px;font-size:14px;color:var(--ink2)}
+.ln input:focus{background:#fff}
+.ln .k{font-size:11.5px;color:var(--sd);flex:none;min-width:44px}
+.ln .ki{font:italic 15px var(--serif);color:var(--sd);flex:none;width:84px}
+.ln .num{font:600 18px var(--serif);color:var(--sage);flex:none;width:16px}
+textarea.ta{width:100%;resize:vertical;min-height:90px;padding:4px 2px;line-height:31px;background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-attachment:local;font-size:14px;color:var(--ink2);flex:1}
+.ck{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;border:1.4px solid var(--sage);border-radius:4px;display:grid;place-content:center;cursor:pointer;margin:0;background:#fff}
+.ck:checked{background:var(--sage)}.ck:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ln input.ck,.tbl input.ck{flex:none;width:17px;height:17px;min-height:0;padding:0}
+.tbl .stars{flex-wrap:nowrap;gap:0}.tbl .star{width:19px}.tbl select{width:100%;min-height:30px;font-size:13.5px;color:var(--ink2)}
+.ck:checked+input{text-decoration:line-through;color:var(--mut)}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.prompt{font:italic 19px/1.35 var(--serif);color:var(--ink2);margin:2px 0 10px}
+.big{font:600 30px/1 var(--serif);color:var(--sd)}
+.bar{height:10px;border-radius:99px;background:var(--faint);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--sage);border-radius:99px;transition:width .3s}
+/* trackers */
+.drops,.moods,.stars,.dots{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.drop,.mood,.star,.circ{border:0;background:none;padding:0;cursor:pointer;color:var(--sage);display:grid;place-items:center}
+.drop{width:30px;height:38px}.drop svg{width:20px;height:28px}.drop.on path{fill:var(--sl)}
+.mood{width:52px;gap:2px;font-size:11px;color:var(--mut)}.mood svg{width:30px;height:30px;color:var(--sage)}.mood.on svg circle:first-child{fill:var(--sll)}.mood.on{color:var(--ink2);font-weight:600}
+.star{width:20px;height:22px}.star svg{width:15px;height:15px}.star.on path{fill:var(--sage)}
+.circ{width:26px;height:26px;border:1.3px solid var(--sage);border-radius:99px;font-size:9.5px;color:var(--bd)}.circ.on{background:var(--sl);color:var(--sd);font-weight:600}
+</style>
+
+<style>
+/* calendars */
+.mini{font-size:11px}
+.mini .mh{display:block;text-align:center;font:400 17px var(--serif);text-decoration:none;color:var(--ink2);margin-bottom:4px}
+.mini .mg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:1px}
+.mini .mg b{font-weight:500;color:var(--sd);font-size:10px}
+.mini .mg a,.mini .mg span{display:grid;place-items:center;height:22px;border-radius:99px;text-decoration:none;color:var(--ink2)}
+.mini .mg a:hover{background:var(--sll)}.mini .mg .we{color:var(--sd)}
+.mini .mg .hol{font-weight:700;color:var(--sd)}.mini .mg .on{background:var(--sage);color:#fff;font-weight:600}
+.mini .mg .has{box-shadow:inset 0 -2px 0 var(--sl)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dh{font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sd);text-align:center;padding:6px 2px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream)}
+.cal .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:96px;display:flex;flex-direction:column;padding:4px 5px 3px;background:#fff;position:relative}
+.cal .cell.we{background:var(--cream2)}.cal .cell.out{background:var(--cream2)}.cal .cell.out .dn{color:var(--bd)}
+.cal .dn{font:600 15px var(--serif);color:var(--ink2);text-decoration:none;align-self:flex-start;min-width:24px;height:24px;display:grid;place-items:center;border-radius:99px}
+a.dn:hover{background:var(--sll)}.cal .cell.td .dn{background:var(--sage);color:#fff}
+.cal .ho{font-size:10.5px;line-height:1.2;color:var(--sd);margin:1px 0 2px}
+.cal textarea{flex:1;width:100%;resize:none;font-size:12px;line-height:1.35;min-height:42px;padding:0;color:var(--ink2)}
+@media(max-width:620px){.cal .cell{min-height:64px;padding:3px}.cal .ho{display:none}.cal textarea{font-size:11px}.cal .dh{letter-spacing:0}}
+.mlay{grid-template-columns:minmax(0,1fr) 250px}@media(max-width:980px){.mlay{grid-template-columns:minmax(0,1fr)}}
+.vis .ctr input{font:italic 24px var(--serif);text-align:center;border-bottom:1px solid var(--beige);width:80%;color:var(--ink2)}
+.wrw{position:relative;width:min(360px,92%)}.wrw .ctxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:8%}
+.yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.yr{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.yr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tables */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sd);text-align:left;padding:7px 6px;background:var(--cream)}
+.tbl td{border-bottom:1px solid var(--line);padding:0 4px;height:31px}.tbl td:first-child{white-space:nowrap}
+.tbl td input{width:100%;min-height:30px;font-size:13.5px;color:var(--ink2)}
+.tbl td.n{color:var(--mut);font-size:11px;width:28px}
+.tbl tr:nth-child(even) td{background:var(--cream2)}
+.tbl tfoot td{font-weight:600;background:var(--cream)!important;padding:7px 6px}
+.money{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.ht{border-collapse:collapse;font-size:10px}.ht th{font-weight:500;color:var(--mut);min-width:19px;padding:0 1px;text-align:center}.ht td{padding:1px}.ht td.hn{min-width:130px;padding-right:6px}.ht .ck{width:15px;height:15px;border-color:var(--beige);border-radius:3px}
+/* home */
+.homeg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+@media(max-width:980px){.homeg{grid-template-columns:minmax(0,1fr)}}
+.cover{background:var(--cream);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px;min-height:460px;position:relative;overflow:hidden}
+.cover svg.wr{width:min(360px,90%);height:auto}
+.cover .yr1{font:400 clamp(48px,6vw,68px)/1 var(--serif);color:var(--ink2)}
+.cover .ttl{font:500 11.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--sd);margin-top:10px}
+.cover .bel{font:italic 15px var(--serif);color:var(--mut)}
+.cover .nm{border-bottom:1px solid var(--beige);text-align:center;font:italic 20px var(--serif);width:min(260px,80%);padding:4px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--tc);border-radius:10px;padding:12px 14px;text-decoration:none;display:flex;flex-direction:column}
+.tile b{font:400 21px var(--serif);color:var(--ink2)}.tile span{font-size:12px;color:var(--sd)}
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mgrid a{text-align:center;text-decoration:none;padding:7px 0;border-radius:7px;background:var(--cream);font-size:12.5px}.mgrid a:hover,.mgrid a.on{background:var(--sage);color:#fff}
+@media(max-width:620px){.mgrid{grid-template-columns:repeat(4,1fr)}}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.toc a{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--faint);text-decoration:none;font-size:13.5px}
+.toc a i{width:7px;height:7px;border-radius:99px;background:var(--sage);flex:none}.toc a:hover{color:var(--sd)}
+@media(max-width:620px){.toc{grid-template-columns:minmax(0,1fr)}}
+/* vision & notes */
+.vis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:10px;grid-auto-flow:dense}
+.vis .t{border:1.3px dashed var(--bd);border-radius:9px;background:var(--cream2);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.vis .t.l{grid-row:span 2}.vis .t.w2{grid-column:span 2}
+.vis .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vis .t .lb{position:relative;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sd);padding:8px 10px 0}
+.vis .t textarea{position:relative;flex:1;resize:none;padding:4px 10px;font:italic 15px/1.35 var(--serif);color:var(--ink2);background:transparent}
+.vis .t.img textarea{background:linear-gradient(transparent,#fffefbcc 40%);flex:0 0 auto;margin-top:auto;min-height:44px}
+.vis .t .add{position:absolute;right:6px;top:6px;font-size:10.5px;background:#fffd;border-radius:99px;padding:3px 9px;cursor:pointer;color:var(--sd);border:1px solid var(--line)}
+.vis .t .add input{display:none}
+.vis .ctr{border:0;background:var(--cream);align-items:center;justify-content:center;text-align:center}
+@media(max-width:780px){.vis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.spread .np{display:flex;flex-direction:column;padding:0 22px}.spread .np:first-child{padding-left:0;border-right:1px solid var(--line);box-shadow:inset -14px 0 14px -16px #3D413A44}.spread .np:last-child{padding-right:0}
+.spread .np .ln input{font:400 19px var(--serif)}
+.spread textarea.ta{min-height:520px}
+@media(max-width:720px){.spread{grid-template-columns:1fr}.spread .np{padding:0!important;border:0!important;box-shadow:none!important}.spread .np+.np{margin-top:20px}}
+.dlg{position:fixed;inset:0;background:#0004;display:grid;place-items:center;z-index:50;padding:16px}.dlg>div{background:var(--paper);border-radius:14px;padding:22px;max-width:440px;box-shadow:0 20px 50px #0003}.dlg h2{font-size:26px;margin-bottom:8px}.dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+/* print */
+@media print{
+ @page{size:letter;margin:11mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ .tabs,.mtabs,.tools,#tip,.chips,.navb{display:none!important}
+ .wrap{display:block;padding:0;max-width:none}.page{box-shadow:none;padding:0;min-height:0;border-radius:0}
+ textarea{overflow:visible;resize:none}
+ .box,.cal .cell,tr,.vis .t{break-inside:avoid}
+ a{text-decoration:none}
+ #app{zoom:.7}
+ input::placeholder,textarea::placeholder{color:transparent!important}
+ .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.g6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .s2{grid-column:span 2!important}.s3{grid-column:span 3!important}.sall{grid-column:1/-1!important}
+ .mlay{grid-template-columns:minmax(0,1fr) 230px!important}.homeg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}.yr{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .vis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.spread{grid-template-columns:1fr 1fr!important}.spread .np:first-child{padding:0 22px 0 0!important;border-right:1px solid var(--line)!important}.spread .np+.np{margin-top:0!important;padding-left:22px!important}
+ .toc{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .hd .deco{display:block!important}.cal .cell{min-height:92px}.cal .ho{display:block!important}
+}
+</style>
+
+<script>
+{
+// ============================================================ data
+const YEAR=2027,MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"],DOW=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):new Date(NaN)};
+const wd=d=>(d.getDay()+6)%7,dim=(y,m)=>new Date(y,m,0).getDate();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n};
+const money=n=>(n<0?"−":"")+"$"+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const T0=new Date();const TODAY=T0.getFullYear()<YEAR?`${YEAR}-01-01`:T0.getFullYear()>YEAR?`${YEAR}-12-31`:ymd(T0);
+function nthWd(y,m,w,n){const d=new Date(y,m-1,1);d.setDate(1+((w-wd(d)+7)%7)+7*(n-1));return d}
+function lastWd(y,m,w){const d=new Date(y,m,0);d.setDate(d.getDate()-((wd(d)-w+7)%7));return d}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1)}
+function holidays(y){const h={},a=(d,t)=>h[ymd(d)]=t,D=(m,d)=>new Date(y,m-1,d);
+ a(D(1,1),"New Year's Day");a(nthWd(y,1,0,3),"Martin Luther King Jr. Day");a(D(2,14),"Valentine's Day");a(nthWd(y,2,0,3),"Presidents' Day");a(nthWd(y,3,6,2),"Daylight saving time begins");a(D(3,17),"St. Patrick's Day");a(easter(y),"Easter");a(nthWd(y,5,6,2),"Mother's Day");a(lastWd(y,5,0),"Memorial Day");a(D(6,19),"Juneteenth");a(nthWd(y,6,6,3),"Father's Day");a(D(7,4),"Independence Day");a(nthWd(y,9,0,1),"Labor Day");a(nthWd(y,10,0,2),"Columbus Day / Indigenous Peoples' Day");a(D(10,31),"Halloween");a(nthWd(y,11,6,1),"Daylight saving time ends");a(D(11,11),"Veterans Day");a(nthWd(y,11,3,4),"Thanksgiving");a(D(12,24),"Christmas Eve");a(D(12,25),"Christmas Day");a(D(12,31),"New Year's Eve");return h}
+const HOL={...holidays(2027),...holidays(2028)};
+const CARE=["Take a slow ten-minute walk without your phone.","Drink a full glass of water before your morning coffee.","Step outside and notice three things in nature.","Stretch gently for five minutes before bed.","Write down one thing you did well today.","Put your phone away for the first hour after waking.","Make yourself a nourishing, colorful meal.","Call or message someone who makes you smile.","Take five deep, unhurried breaths right now.","Tidy one small space that has been bothering you.","Go to bed thirty minutes earlier tonight.","Read something purely for pleasure.","Say no to one thing that drains your energy.","Spend a few quiet minutes in sunlight.","Listen to a favorite album from start to finish.","Give yourself permission to rest without guilt.","Unfollow or mute one account that doesn't serve you.","Enjoy a warm cup of tea, slowly and mindfully.","Move your body in a way that feels joyful.","Write a kind note to your future self.","Declutter one drawer or one folder.","Take a proper lunch break away from your desk.","Notice your posture; relax your shoulders and jaw.","Spend time on a hobby just for fun.","Light a candle and enjoy a calm evening routine.","Celebrate one small win from this week.","Plan something to look forward to.","Eat one extra serving of vegetables today.","Pause before reacting; choose a gentle response.","Take a screen-free break every two hours.","Water your plants or bring a little green indoors.","Journal for five minutes about how you feel.","Ask for help with something you've been carrying alone.","Let one imperfect thing be good enough.","Spend twenty minutes doing absolutely nothing.","Prepare tomorrow's essentials tonight.","Compliment someone sincerely.","Practice a short body-scan before sleep.","Drink water with every meal today.","Do one thing your future self will thank you for.","Take the scenic route somewhere.","Forgive yourself for something small."];
+const TABS=[["home","Home","#E4EADF"],["year","Year","#EFE8DA"],["goals","Goals","#DCE4D5"],["month","Month","#EADFCB"],["day","Day","#D3DDCB"],["money","Money","#E9E1D0"],["lists","Lists","#DFE6D8"],["reflect","Reflect","#E6DDCD"],["notes","Notes","#E8E3D8"]];
+const SUB={home:"home",owner:"home",year:"year",y2028:"year",dates:"year",goals:"goals",vision:"goals",growth:"goals",month:"month",plan:"month",day:"day",money:"money",savings:"money",debt:"money",reading:"lists",travel:"lists",quarter:"reflect",review:"reflect",notes:"notes"};
+const NV=11,NR=11,NN=50;
+
+// ============================================================ storage
+const LS="adultPlanner2027.v1",APP_ID="adultDailyPlanner2027";
+const okVal=v=>["string","number","boolean"].includes(typeof v);
+const validData=o=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>!["__proto__","constructor","prototype"].includes(k)&&okVal(v));
+let st={},mode="loading",col=null,dlCap=null,svt=0,flushT=0;const dirty=new Set(),fly=new Set();
+const grp=k=>k.startsWith("img.")?k:k.split(".").slice(0,2).join(".");
+const V=k=>st[k]??"";
+function setv(k,v){if(v===""||v===false||v==null)delete st[k];else st[k]=v;dirty.add(grp(k));queue()}
+function queue(){clearTimeout(flushT);flushT=setTimeout(flush,500);status("Saving…")}
+function status(t,err){const el=document.getElementById("sv");el.textContent=t;el.classList.toggle("err",!!err)}
+const doneMsg=()=>mode==="db"?"Saved privately to your account":mode==="local"?"Saves automatically in this browser":"Not saving here. Download your planner to keep your entries";
+async function flush(){
+ if(mode==="loading")return;
+ if(mode==="local"){try{localStorage.setItem(LS,JSON.stringify(st));dirty.clear();status(doneMsg())}catch(e){status("Not saved. Download your planner now to keep your entries",true)}return}
+ if(mode==="memory"){dirty.clear();status(doneMsg(),true);return}
+ for(const g of [...dirty].filter(g=>!fly.has(g))){dirty.delete(g);const body={};for(const[k,v]of Object.entries(st))if(grp(k)===g)body[k]=v;fly.add(g);
+  try{if(Object.keys(body).length)await col.doc(g).set({k:body});else await col.doc(g).delete()}catch(e){if(e?.code==="unavailable")dirty.add(g);else status(e?.code==="quota_exceeded"?"Your planner storage is full":"A change couldn't be saved. Download your planner to be safe",true)}finally{fly.delete(g)}}
+ if(dirty.size){clearTimeout(flushT);flushT=setTimeout(flush,1500);return}
+ status(doneMsg())}
+function backup(){return {app:APP_ID,version:1,saved:new Date().toISOString(),data:st}}
+function startLocal(){if(mode!=="loading")return;let m="local";try{const o=JSON.parse(localStorage.getItem(LS)||"{}");if(validData(o))st=o}catch(e){m="memory"}
+ try{if(window.SEED&&validData(window.SEED)){for(const[k,v]of Object.entries(window.SEED))if(!(k in st))st[k]=v;localStorage.setItem(LS,JSON.stringify(st))}}catch(e){}
+ ready(m)}
+function ready(m){mode=m;app.classList.remove("wait");closeDlg();status(doneMsg(),m==="memory");render()}
+async function connect(){
+ if(!window.claude?.use){startLocal();return}
+ const to=setTimeout(()=>{if(mode==="loading"){status("Still connecting…");dlg(`<h2>Still connecting…</h2><p>Your saved planner hasn't loaded yet. Keep waiting, or use a copy kept in this browser only.</p><div class="row"><button class="tb" data-dlg="close">Keep waiting</button><button class="tb p" data-dlg="local">Use this browser</button></div>`)}},10000);
+ try{const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);claude.use("downloads").then(d=>dlCap=d).catch(()=>{});
+  if(mode!=="loading")return;const uid=db&&user?await user.id():null;if(!uid){clearTimeout(to);startLocal();return}
+  col=db.collection("data/users/"+uid);
+  col.onSnapshot(snap=>{let changed=false;
+   for(const d of snap.docs){if(dirty.has(d.id)||fly.has(d.id))continue;const b=d.data()?.k;if(!b||!validData(b))continue;
+    for(const k of Object.keys(st))if(grp(k)===d.id&&!(k in b)){delete st[k];changed=true}
+    for(const[k,v]of Object.entries(b))if(st[k]!==v){st[k]=v;changed=true}}
+   if(!snap.metadata.fromCache&&mode==="loading"){clearTimeout(to);ready("db");return}
+   if(changed&&mode!=="loading"&&!document.getElementById("app").contains(document.activeElement))render(true);else if(changed)fill()},
+  e=>{clearTimeout(to);if(mode==="loading")startLocal();else{mode="memory";status("Lost the connection. Download your planner to keep new entries",true)}})}
+ catch(e){clearTimeout(to);startLocal()}}
+
+// ============================================================ art
+function leafP(x,y,L,W,a,fill="var(--sl)"){const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),T=(u,v)=>`${(x+u*c-v*s).toFixed(1)} ${(y+u*s+v*c).toFixed(1)}`;return `<path d="M${T(0,0)} C${T(L*.25,W)} ${T(L*.7,W*.9)} ${T(L,0)} C${T(L*.7,-W*.9)} ${T(L*.25,-W)} ${T(0,0)}Z" fill="${fill}" fill-opacity=".55" stroke="var(--sage)" stroke-width=".8"/>`}
+function sprig(x,y,L,ang,n=6,round=false,bend=.12){const r=ang*Math.PI/180,c=Math.cos(r),s=Math.sin(r),P=(u,v)=>[x+u*c-v*s,y+u*s+v*c],B=t=>P(L*t,4*bend*L*t*(1-t)),Tg=t=>Math.atan2(4*bend*L*(1-2*t),L)*180/Math.PI+ang;
+ const p0=P(0,0),p1=P(L/2,2*bend*L),p2=P(L,0);let o=`<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="var(--sage)" stroke-width=".9"/>`;
+ for(let i=0;i<n;i++){const t=.16+.78*i/n,[px,py]=B(t),k=1-.45*t,sd=i%2?-1:1;o+=round?leafP(px,py,L*.17*k,L*.085*k,Tg(t)+sd*62):leafP(px,py,L*.26*k,L*.075*k,Tg(t)+sd*46)}
+ const [ex,ey]=B(1);return o+leafP(ex,ey,L*.18,round?L*.08:L*.06,Tg(1))}
+function flower(x,y,r){let o="";for(let i=0;i<5;i++){const a=i*72*Math.PI/180,c=Math.cos(a),s=Math.sin(a),T=(u,v)=>`${(x+u*c-v*s).toFixed(1)} ${(y+u*s+v*c).toFixed(1)}`;o+=`<path d="M${T(0,0)} C${T(r*.3,r*.45)} ${T(r*.8,r*.4)} ${T(r,0)} C${T(r*.8,-r*.4)} ${T(r*.3,-r*.45)} ${T(0,0)}Z" fill="var(--petal)" stroke="var(--bd)" stroke-width=".5"/>`}return o+`<circle cx="${x}" cy="${y}" r="${(r*.17).toFixed(1)}" fill="#D8C9AE"/>`}
+const DECO=`<svg class="deco" viewBox="0 0 120 54" aria-hidden="true">${sprig(118,4,70,162,6)}${sprig(118,4,52,128,6,true)}${flower(111,8,8)}</svg>`;
+const WREATH=(()=>{let w="";const cx=180,cy=170,R=128;const k=["leaf","round","leaf","round","leaf"];for(const s of [1,-1])for(let i=0;i<5;i++){const a=-90+s*(14+i*30),r=a*Math.PI/180;w+=sprig(cx+R*Math.cos(r),cy-R*Math.sin(r),78,-(a+s*90),6,k[i]==="round",s*.1)}
+ return `<svg class="wr" viewBox="0 0 360 330" aria-hidden="true">${w}${flower(cx,cy+R,13)}${flower(cx-34,cy+R-6,8)}${flower(cx+34,cy+R-6,8)}</svg>`})();
+const DROP=`<svg viewBox="0 0 22 30"><path d="M11 1.5 C13 9 20 13 20 19.5 A9 9 0 0 1 2 19.5 C2 13 9 9 11 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`;
+const FACE=k=>`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.5" cy="13" r="1.3" fill="currentColor"/><circle cx="20.5" cy="13" r="1.3" fill="currentColor"/><path d="M10.5 ${20+(k<0?-k*.6:0)} C13 ${20+k*1.4+(k<0?-k*.6:0)} 19 ${20+k*1.4+(k<0?-k*.6:0)} 21.5 ${20+(k<0?-k*.6:0)}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+const STAR=`<svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+
+// ============================================================ building blocks
+const inp=(k,ph="",cls="",type="text")=>`<input data-k="${k}" id="k-${k.replace(/\./g,"-")}" type="${type}" placeholder="${esc(ph)}" aria-label="${esc(ph||k)}" class="${cls}" ${type==="text"?'autocomplete="off"':""}>`;
+const ln=(k,ph="",pre="")=>`<div class="ln">${pre}${inp(k,ph)}</div>`;
+const lns=(k,n,ph="")=>Array.from({length:n},(_,i)=>ln(`${k}${i}`,ph)).join("");
+const ta=(k,ph="",rows=4)=>`<textarea class="ta" data-k="${k}" id="k-${k.replace(/\./g,"-")}" rows="${rows}" placeholder="${esc(ph)}" aria-label="${esc(ph||k)}"></textarea>`;
+const ck=(k,lab="Done")=>`<input class="ck" type="checkbox" data-k="${k}" id="k-${k.replace(/\./g,"-")}" aria-label="${esc(lab)}">`;
+const cks=(k,n,ph="")=>Array.from({length:n},(_,i)=>`<div class="ln">${ck(`${k}c${i}`)}${inp(`${k}t${i}`,ph)}</div>`).join("");
+const box=(t,body,cls="",sub="")=>`<section class="box ${cls}"><h3>${t}${sub?`<small>${sub}</small>`:""}</h3>${body}</section>`;
+const stars=k=>`<span class="stars">${[1,2,3,4,5].map(v=>`<button class="star" data-set="${k}" data-v="${v}" data-m="lte" aria-label="${v} star${v>1?"s":""}">${STAR}</button>`).join("")}</span>`;
+const chip=(h,t,on)=>`<a class="chip" href="${h}"${on?' aria-current="page"':""}>${t}</a>`;
+function hdr(lab,title,{sub="",chips=[],meta=""}={}){return `<header class="hd"><div><div class="lab">${lab}</div><h1>${esc(title)}${sub?`<span class="sub">${sub}</span>`:""}</h1>${meta?`<div class="meta">${meta}</div>`:""}</div><div class="hr">${DECO}${chips.length?`<div class="chips navb">${chips.join("")}</div>`:""}</div></header>`}
+const dayHas=k=>Object.keys(st).some(x=>x.startsWith("d."+k+"."));
+function mini(y,m,{sel=null,title=true}={}){const f=new Date(y,m-1,1),off=wd(f),n=dim(y,m);let h=`<div class="mini">${title?(y===YEAR?`<a class="mh" href="#month/${m}">${MONTHS[m-1]}</a>`:`<span class="mh">${MONTHS[m-1]}</span>`):""}<div class="mg">${"MTWTFSS".split("").map(c=>`<b>${c}</b>`).join("")}`;
+ for(let i=0;i<off;i++)h+="<span></span>";
+ for(let d=1;d<=n;d++){const k=`${y}-${pad(m)}-${pad(d)}`,c=[(off+d-1)%7>4?"we":"",HOL[k]?"hol":"",k===sel?"on":"",y===YEAR&&dayHas(k)?"has":""].join(" ");
+  h+=y===YEAR?`<a class="${c}" href="#day/${k}" title="${esc(HOL[k]||"")}" aria-label="${MONTHS[m-1]} ${d}">${d}</a>`:`<span class="${c}" title="${esc(HOL[k]||"")}">${d}</span>`}
+ return h+"</div></div>"}
+function birthdays(m,d){const o=[];for(let i=0;i<40;i++)if(+V(`dt.r${i}m`)===m&&+V(`dt.r${i}d`)===d&&V(`dt.r${i}w`))o.push(V(`dt.r${i}w`));return o}
+
+// ============================================================ views
+function vHome(){const td=parse(TODAY),m=td.getMonth()+1;
+ const tile=(h,t,s,c)=>`<a class="tile" href="${h}" style="--tc:${c}"><b>${t}</b><span>${s}</span></a>`;
+ const L=(h,t)=>`<a href="${h}"><i></i>${t}</a>`;
+ return `<div class="homeg">
+ <div class="cover"><div class="wrw">${WREATH}<div class="ctxt"><div class="yr1">2027</div><div class="ttl">Daily planner</div></div></div><div class="bel" style="margin-top:8px">This planner belongs to</div>${inp("owner.name","your name","nm")}<a class="chip" href="#owner" style="margin-top:14px">My details</a></div>
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="tiles">${tile("#day/"+TODAY,"Today",`${DOW[wd(td)]}, ${MONTHS[m-1]} ${td.getDate()}`,"#DCE4D5")}${tile("#month/"+m,MONTHS[m-1],"monthly calendar","#EFE8DA")}${tile("#goals","Yearly goals","word of the year & life areas","#EADFCB")}${tile("#notes","Notes",NN*2+" note pages","#E4EADF")}</div>
+  ${box("Months",`<div class="mgrid">${MONTHS.map((x,i)=>`<a href="#month/${i+1}" class="${i+1===m?"on":""}">${x.slice(0,3)}</a>`).join("")}</div>`)}
+  ${box("Contents",`<div class="toc">${L("#year","Year at a glance 2027")}${L("#y2028","2028 calendar")}${L("#goals","Yearly goals & intentions")}${L("#vision/1","Vision board · 11 pages")}${L("#growth","Personal growth goals")}${L("#dates","Important dates & birthdays")}${L("#plan/"+m,"Monthly goals & planning")}${L("#money","Annual financial goals")}${L("#savings","Savings tracker")}${L("#debt","Debt tracker")}${L("#reading/1","Reading tracker · 11 pages")}${L("#travel","Travel bucket list")}${L("#quarter/1","Quarterly reflections")}${L("#review","Year in review")}</div>`)}
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hint" style="margin:0">${doneMsg()}.</span><label class="chip" style="cursor:pointer">Restore from file<input type="file" id="rsf" accept=".json,application/json" hidden></label><span class="hint" id="rsm" style="margin:0"></span></div>
+ </div></div>`}
+function vOwner(){const f=[["name","Name"],["phone","Phone"],["email","Email"],["addr","Address"],["ec","Emergency contact"],["ecp","Emergency phone"],["reward","Reward if found"]];
+ return hdr("This planner belongs to","My details",{chips:[chip("#home","Home")]})+`<div class="g g2">${box("Contact",f.map(([k,l])=>ln("owner."+k,"",`<span class="ki" style="width:150px">${l}</span>`)).join(""))}${box("If found",`<p class="prompt">If found, please return. A reward is gratefully offered.</p>`+ta("owner.note","Anything else a finder should know",4))}</div>`}
+
+function vYear(y=YEAR){const ch=[chip("#year","2027",y===YEAR),chip("#y2028","2028",y!==YEAR),chip("#dates","Important dates")];
+ return hdr("Year at a glance",String(y),{chips:ch})+`<div class="yr">${MONTHS.map((_,i)=>`<section class="box">${mini(y,i+1)}</section>`).join("")}</div><p class="hint">Weeks start on Monday. Bold dates are US holidays and observances${y===YEAR?"; underlined dates have entries. Tap a date to open its page.":"."}</p>`}
+function vDates(){let rows="";for(let i=0;i<40;i++)rows+=`<tr><td class="n">${i+1}</td><td style="width:130px"><select data-k="dt.r${i}m" id="k-dt-r${i}m" aria-label="Month"><option value="">Month</option>${MONTHS.map((x,j)=>`<option value="${j+1}">${x}</option>`).join("")}</select></td><td style="width:70px">${inp(`dt.r${i}d`,"Day")}</td><td>${inp(`dt.r${i}w`,"Birthday, anniversary or event")}</td></tr>`;
+ const by=MONTHS.map((x,mi)=>{const r=[];for(let i=0;i<40;i++)if(+V(`dt.r${i}m`)===mi+1&&V(`dt.r${i}w`))r.push([+V(`dt.r${i}d`)||0,V(`dt.r${i}w`)]);r.sort((a,b)=>a[0]-b[0]);return box(x,r.length?r.map(([d,w])=>`<div class="ln"><span class="k">${d||""}</span><span>${esc(w)}</span></div>`).join(""):`<p class="hint">Nothing yet</p>`)});
+ return hdr("Never forget","Important dates & birthdays",{chips:[chip("#year","Year")]})+`<p class="hint" style="margin-top:-6px">Dates you add here appear on your monthly calendars and daily pages.</p><div class="g g2"><section class="box w"><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Month</th><th>Day</th><th>What</th></tr></thead><tbody>${rows}</tbody></table></div></section><div class="g g2" style="align-content:start">${by.join("")}</div></div>`}
+
+const AREAS=["Health & wellness","Career & work","Relationships","Finances","Personal growth","Home & lifestyle"];
+function goalChips(cur){return [chip("#goals","Yearly goals",cur==="goals"),chip("#vision/1","Vision board",cur==="vision"),chip("#growth","Personal growth",cur==="growth")]}
+function vGoals(){return hdr("Looking ahead","Yearly goals & intentions",{chips:goalChips("goals")})+`<div class="g g3">
+ ${box("Word of the year",ln("goals.word","My word for 2027")+`<p class="hint">The theme I'll return to.</p>`)}${box("My intentions for 2027",ta("goals.intent","How I want to live, work and feel this year",3),"s2")}
+ ${AREAS.map((a,i)=>box(a,cks(`goals.a${i}`,4,"Goal"))).join("")}</div>
+ <div class="g g4" style="margin-top:14px">${[1,2,3,4].map(q=>box(`Q${q} milestones`,ta(`goals.q${q}`,"",4))).join("")}</div>`}
+function vVision(n){const p=`vb.${n}`,b=(i,lab,cls="")=>{const img=V(`img.vb${n}t${i}`);return `<div class="t ${cls} ${img?"img":""}">${img?`<img src="${esc(img)}" alt="">`:""}<div class="lb">${lab}</div><textarea data-k="${p}.t${i}" id="k-vb-${n}-t${i}" aria-label="${lab}" placeholder="Words, goals, affirmations…"></textarea><label class="add">${img?"Change photo":"Add photo"}<input type="file" accept="image/*" data-img="img.vb${n}t${i}"></label>${img?`<button class="add" style="top:auto;bottom:6px" data-clr="img.vb${n}t${i}">Remove</button>`:""}</div>`};
+ return hdr("Dream it, see it","Vision board",{sub:`board ${n} of ${NV}`,chips:[...goalChips("vision"),...Array.from({length:NV},(_,i)=>`<a class="chip n" href="#vision/${i+1}"${i+1===n?' aria-current="page"':""}>${i+1}</a>`)]})+
+ `<div class="vis">${b(0,"Career","l")}${b(1,"Health")}${b(2,"Travel")}${b(3,"Home","l")}<div class="t ctr w2">${inp(`${p}.word`,"my word","")}<div class="lb" style="padding:0">2027</div></div>${b(4,"Relationships")}${b(5,"Growth")}${b(6,"Joy")}${b(7,"Finances")}</div>`}
+function vGrowth(){const S=[["build","Habits to build","small daily actions"],["release","Habits to release","what no longer serves me"],["skills","Skills to learn","and how I'll practice"],["learn","Books, courses & mentors","where I'll learn"],["mind","Mindset shifts","beliefs to grow into"],["become","Who I'm becoming","in one year's time"]];
+ return hdr("Becoming","Personal growth goals",{chips:goalChips("growth")})+`<div class="g g3">${S.map(([k,t,s])=>box(t,ta("gr."+k,"",5),"",s)).join("")}</div><div class="g g4" style="margin-top:14px">${[1,2,3,4].map(q=>box(`Q${q} check-in`,stars(`gr.q${q}r`)+ta(`gr.q${q}n`,"How am I progressing?",3))).join("")}</div>`}
+
+function monthChips(m,cur){return [chip(`#month/${m}`,"Calendar",cur==="month"),chip(`#plan/${m}`,"Goals & planning",cur==="plan"),m>1?chip(`#${cur}/${m-1}`,"‹ "+MONTHS[m-2].slice(0,3)):"",m<12?chip(`#${cur}/${m+1}`,MONTHS[m].slice(0,3)+" ›"):""].filter(Boolean)}
+function vMonth(m){const f=new Date(YEAR,m-1,1),off=wd(f),cells=Math.ceil((off+dim(YEAR,m))/7)*7,start=new Date(YEAR,m-1,1-off);
+ let c=DOW.map(d=>`<div class="dh">${d.slice(0,3)}</div>`).join("");
+ for(let i=0;i<cells;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),inm=d.getMonth()===m-1,ex=[...(inm&&HOL[k]?[HOL[k]]:[]),...(inm?birthdays(m,d.getDate()):[])];
+  c+=`<div class="cell ${wd(d)>4?"we":""} ${inm?"":"out"} ${k===TODAY?"td":""}">${inm?`<a class="dn" href="#day/${k}" aria-label="Open ${MONTHS[m-1]} ${d.getDate()}">${d.getDate()}</a>`:`<span class="dn">${d.getDate()}</span>`}${ex.map(x=>`<div class="ho">${esc(x)}</div>`).join("")}${inm?`<textarea data-k="m.${m}.c${d.getDate()}" id="k-m-${m}-c${d.getDate()}" aria-label="${MONTHS[m-1]} ${d.getDate()} plans"></textarea>`:""}</div>`}
+ return hdr(`Monthly calendar · ${pad(m)}`,MONTHS[m-1],{sub:"2027",chips:monthChips(m,"month")})+`<div class="g mlay">
+  <div class="cal">${c}</div>
+  <div class="g" style="align-content:start">${box("This month's focus",ta(`m.${m}.focus`,"",3))}${box("Don't forget",cks(`m.${m}.df`,6))}${box("Notes",ta(`m.${m}.notes`,"",5))}</div></div>
+  <p class="hint">Type plans straight into each day. Tap a date to open its daily page.</p>`}
+function vPlan(m){const n=dim(YEAR,m),p=`pl.${m}`;const days=Array.from({length:n},(_,i)=>i+1);
+ const ht=`<div class="scroll"><table class="ht"><tr><th></th>${days.map(d=>`<th>${d}<br>${"MTWTFSS"[wd(new Date(YEAR,m-1,d))]}</th>`).join("")}</tr>${[0,1,2,3,4,5,6,7].map(r=>`<tr><td class="hn"><div class="ln">${inp(`${p}.h${r}n`,"Habit "+(r+1))}</div></td>${days.map(d=>`<td>${ck(`${p}.h${r}d${d}`,`Habit ${r+1}, day ${d}`)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ const B=[["inc","Income"],["fix","Fixed expenses"],["var","Variable spending"],["sav","Savings"],["debt","Debt payments"]];
+ return hdr(`Monthly planning · ${MONTHS[m-1]}`,"Goals & intentions",{chips:monthChips(m,"plan")})+`<div class="g g3">
+ ${box("Focus of the month",ln(`${p}.focus`,"One word or phrase")+`<p class="hint">The theme I'll come back to all month.</p>`)}${box("This month I want to feel",ta(`${p}.feel`,"Calm, energized, connected…",2),"s2")}
+ ${box("Top goals",[0,1,2].map(i=>ln(`${p}.g${i}`,"Goal",`<span class="num">${i+1}</span>`)+`<div class="ln" style="margin-left:25px">${inp(`${p}.s${i}`,"Action steps")}</div>`).join(""),"s2")}${box("Important dates",ta(`${p}.dates`,"",5))}
+ ${box("Habit tracker",ht,"sall","tick each day you keep it")}
+ ${box("Budget snapshot",`<table class="tbl"><thead><tr><th></th><th class="money">Planned</th><th class="money">Actual</th></tr></thead><tbody>${B.map(([k,l])=>`<tr><td>${l}</td><td>${inp(`${p}.b${k}p`,"$0","money")}</td><td>${inp(`${p}.b${k}a`,"$0","money")}</td></tr>`).join("")}</tbody><tfoot><tr><td>Left over</td><td class="money" data-calc="lp"></td><td class="money" data-calc="la"></td></tr></tfoot></table>`)}
+ ${box("End-of-month reflection",ln(`${p}.wins`,"","<span class='ki'>Wins</span>")+ln(`${p}.less`,"","<span class='ki'>Lessons</span>")+ln(`${p}.next`,"","<span class='ki'>Next month</span>")+ta(`${p}.notes`,"Notes",2),"s2")}</div>`}
+
+function vDay(k){const d=parse(k),p=`d.${k}`,m=d.getMonth()+1,doy=Math.round((d-new Date(YEAR,0,1))/864e5)+1,pr=new Date(d),nx=new Date(d);pr.setDate(d.getDate()-1);nx.setDate(d.getDate()+1);
+ const bd=birthdays(m,d.getDate());const moods=[["great",3],["good",1.6],["okay",0],["low",-1.4],["rough",-2.6]];
+ const ch=[k!=="2027-01-01"?chip(`#day/${ymd(pr)}`,"‹ Prev"):"",chip(`#month/${m}`,MONTHS[m-1].slice(0,3)),k!=="2027-12-31"?chip(`#day/${ymd(nx)}`,"Next ›"):"",`<input type="date" class="chip" id="jump" value="${k}" min="2027-01-01" max="2027-12-31" aria-label="Go to date" style="padding:0 10px">`].filter(Boolean);
+ return hdr(DOW[wd(d)],`${MONTHS[m-1]} ${d.getDate()}`,{chips:ch,meta:`2027 · Day ${doy} of 365 · ${365-doy} days remaining${HOL[k]?`<em>${esc(HOL[k])}</em>`:""}${bd.map(b=>`<em>${esc(b)}</em>`).join("")}`})+
+ `<div class="g g3">
+  <div class="g" style="align-content:start">${box("Daily schedule",Array.from({length:16},(_,i)=>{const h=6+i;return ln(`${p}.s${h}`,"",`<span class="k">${(h-1)%12+1} ${h<12?"AM":"PM"}</span>`)}).join(""))}</div>
+  <div class="g" style="align-content:start">${box("Today's top three priorities",[0,1,2].map(i=>ln(`${p}.p${i}`,"",`<span class="num">${i+1}</span>`)).join(""))}${box("To-do",cks(`${p}.t`,7,""))}${box("Appointments & reminders",[0,1,2,3].map(i=>`<div class="ln">${inp(`${p}.at${i}`,"Time","","time")}${inp(`${p}.ax${i}`,"")}</div>`).join(""))}</div>
+  <div class="g" style="align-content:start"><section class="box">${mini(YEAR,m,{sel:k})}</section>
+   ${box("Water intake",`<div class="drops">${[1,2,3,4,5,6,7,8].map(v=>`<button class="drop" data-set="${p}.w" data-v="${v}" data-m="lte" aria-label="${v} glass${v>1?"es":""}">${DROP}</button>`).join("")}</div>`,"","8 glasses")}
+   ${box("Mood",`<div class="moods">${moods.map(([n,kk])=>`<button class="mood" data-set="${p}.mood" data-v="${n}" aria-label="Mood: ${n}">${FACE(kk)}<span>${n}</span></button>`).join("")}</div>`,"","how I feel")}</div>
+  ${box("Meal plan",["Breakfast","Lunch","Dinner","Snacks"].map((x,i)=>ln(`${p}.ml${i}`,"",`<span class="ki">${x}</span>`)).join(""))}
+  ${box("Today I'm grateful for",[0,1,2].map(i=>ln(`${p}.g${i}`,"",`<span class="num" style="font-size:14px">·</span>`)).join(""))}
+  ${box("Self-care reminder",`<p class="prompt">${CARE[(doy*7)%CARE.length]}</p><div class="ln">${ck(`${p}.care`,"Self-care done")}<span class="hint" style="margin:0">done</span></div>`+ln(`${p}.cn`,"How I cared for myself"))}
+  ${box("Notes & reflections",ta(`${p}.n`,"What went well? What would I do differently?",5),"sall")}</div>`}
+
+function moneyChips(cur){return [chip("#money","Financial goals",cur==="money"),chip("#savings","Savings",cur==="savings"),chip("#debt","Debt",cur==="debt")]}
+function vMoney(){const rows=MONTHS.map((x,i)=>{const a=k=>num(V(`pl.${i+1}.b${k}a`));return [x,i+1,a("inc"),a("fix")+a("var"),a("sav"),a("debt")]});const T=j=>rows.reduce((s,r)=>s+r[j],0),mx=Math.max(1,...rows.map(r=>r[4])),gs=num(V("fin.gsav"));
+ return hdr("Financial wellness","Annual financial goals",{chips:moneyChips("money")})+`<div class="g g3">
+ ${[["ginc","Income goal","what I aim to earn"],["gsav","Savings goal","what I'll set aside"],["gdebt","Debt payoff goal","what I'll pay down"]].map(([k,t,s])=>box(t,ln("fin."+k,"$0")+`<p class="hint">${s}</p>`)).join("")}
+ ${box("Financial priorities",cks("fin.p",4,"Priority"))}${box("Money mindset & habits",ta("fin.mind","",4),"s2")}
+ ${box("Year so far",`<p class="hint" style="margin-top:0">Filled in automatically from each month's budget snapshot (actual column).</p><div class="scroll"><table class="tbl"><thead><tr><th>Month</th><th class="money">Income</th><th class="money">Expenses</th><th class="money">Saved</th><th class="money">Debt paid</th><th style="width:26%">Saved</th></tr></thead><tbody>${rows.map(r=>`<tr><td><a href="#plan/${r[1]}">${r[0]}</a></td><td class="money">${money(r[2])}</td><td class="money">${money(r[3])}</td><td class="money">${money(r[4])}</td><td class="money">${money(r[5])}</td><td><div class="bar" style="margin:0"><i style="width:${r[4]/mx*100}%"></i></div></td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td class="money">${money(T(2))}</td><td class="money">${money(T(3))}</td><td class="money">${money(T(4))}</td><td class="money">${money(T(5))}</td><td>${gs?Math.round(T(4)/gs*100)+"% of savings goal":""}</td></tr></tfoot></table></div>`,"sall")}</div>`}
+function vSavings(){const goal=g=>{const p=`sv.${g}`;let dep="";for(let i=0;i<12;i++)dep+=`<tr><td style="width:150px">${inp(`${p}.dd${i}`,"","","date")}</td><td>${inp(`${p}.da${i}`,"$0","money")}</td></tr>`;
+  return `<section class="box"><h3>Savings goal ${g}</h3>${ln(p+".name","Saving for…")}<div class="g g2" style="gap:10px">${ln(p+".target","Goal amount")}<div class="ln"><span class="k">by</span>${inp(p+".by","","","date")}</div></div>
+  <div style="margin:12px 0 4px"><span class="big" data-calc="svt${g}"></span> <span class="hint" data-calc="svl${g}"></span></div><div class="bar"><i data-calc="svb${g}"></i></div>
+  <div class="g g2" style="margin-top:6px"><div><h3 style="font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sd);margin:4px 0">Tap a circle for each step</h3><div class="dots">${Array.from({length:50},(_,i)=>`<button class="circ" data-tog="${p}.c${i}" aria-label="Step ${i+1}">${i+1}</button>`).join("")}</div><div class="ln" style="margin-top:8px"><span class="k">each =</span>${inp(p+".each","$")}</div></div>
+  <div><table class="tbl"><thead><tr><th>Date</th><th class="money">Deposit</th></tr></thead><tbody>${dep}</tbody></table></div></div></section>`};
+ return hdr("Financial wellness","Savings tracker",{chips:moneyChips("savings")})+`<div class="g g2">${goal(1)}${goal(2)}</div>`}
+function vDebt(){let dr="";for(let i=0;i<6;i++)dr+=`<tr><td>${inp(`db.n${i}`,"Creditor")}</td><td>${inp(`db.b${i}`,"$0","money")}</td><td style="width:80px">${inp(`db.r${i}`,"%")}</td><td>${inp(`db.m${i}`,"$0","money")}</td><td style="width:150px">${inp(`db.d${i}`,"","","date")}</td><td class="money" data-calc="dl${i}"></td></tr>`;
+ let pr="";for(let i=0;i<20;i++)pr+=`<tr><td style="width:150px">${inp(`db.pd${i}`,"","","date")}</td><td>${inp(`db.pc${i}`,"Creditor")}</td><td>${inp(`db.pa${i}`,"$0","money")}</td></tr>`;
+ return hdr("Financial wellness","Debt tracker",{chips:moneyChips("debt")})+`<div class="g">
+ ${box("Debt-free progress",`<div><span class="big" data-calc="dpaid"></span> <span class="hint" data-calc="drem"></span></div><div class="bar" style="height:14px"><i data-calc="dbar"></i></div>`)}
+ ${box("Debts",`<div class="scroll"><table class="tbl"><thead><tr><th>Creditor</th><th class="money">Starting balance</th><th>Rate</th><th class="money">Min. payment</th><th>Target payoff</th><th class="money">Left</th></tr></thead><tbody>${dr}</tbody></table></div>`)}
+ ${box("Payment log",`<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Creditor</th><th class="money">Amount paid</th></tr></thead><tbody>${pr}</tbody></table></div><p class="hint">Use the same creditor name as above and its remaining balance updates for you.</p>`)}</div>`}
+
+function listChips(cur,n){return [chip("#reading/1","Reading",cur==="reading"),chip("#travel","Travel bucket list",cur==="travel"),...(cur==="reading"?Array.from({length:NR},(_,i)=>`<a class="chip n" href="#reading/${i+1}"${i+1===n?' aria-current="page"':""}>${i+1}</a>`):[])]}
+function vReading(n){const p=`rd.${n}`,R=25,s0=(n-1)*R;let rows="";for(let i=0;i<R;i++)rows+=`<tr><td class="n">${s0+i+1}</td><td>${inp(`${p}.t${i}`,"")}</td><td>${inp(`${p}.a${i}`,"")}</td><td style="width:110px">${inp(`${p}.g${i}`,"")}</td><td style="width:140px">${inp(`${p}.s${i}`,"","","date")}</td><td style="width:140px">${inp(`${p}.e${i}`,"","","date")}</td><td style="width:104px">${stars(`${p}.r${i}`)}</td></tr>`;
+ return hdr("Books & ideas","Reading tracker",{sub:`page ${n} of ${NR}`,chips:listChips("reading",n)})+`${n===1?`<div class="g g3" style="margin-bottom:14px">${box("Reading goal",`<div class="ln">${inp("rd.goal","Books this year")}</div><p class="hint" data-calc="rdp"></p><div class="bar"><i data-calc="rdb"></i></div>`)}${box("Want to read",ta("rd.want","",2),"s2")}</div>`:`<p class="hint" style="margin-top:-6px">Books ${s0+1} to ${s0+R}</p>`}
+ <section class="box w"><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Started</th><th>Finished</th><th>Rating</th></tr></thead><tbody>${rows}</tbody></table></div></section>`}
+function vTravel(){return hdr("Wanderlust","Travel bucket list",{chips:listChips("travel"),meta:`<span data-calc="trc"></span>`})+`<div class="g g2">${Array.from({length:10},(_,i)=>{const p=`tr.${i}`;return `<section class="box"><div class="ln"><span class="num" style="width:26px">${pad(i+1)}</span>${inp(p+".dest","Destination")}${ck(p+".done","Visited")}<span class="hint" style="margin:0">visited</span></div>${ln(p+".why","","<span class='ki'>Why</span>")}<div class="g g2" style="gap:10px">${ln(p+".when","","<span class='ki' style='width:50px'>When</span>")}${ln(p+".bud","$","<span class='ki' style='width:56px'>Budget</span>")}</div>${ln(p+".must","","<span class='ki'>Must do</span>")}</section>`}).join("")}</div>`}
+
+function vQuarter(q){const p=`q.${q}`,S=[["well","What went well"],["hard","What challenged me"],["prog","Goals I made progress on"],["self","What I learned about myself"],["go","What I'm letting go of"],["next",q<4?"Focus for next quarter":"Carrying into 2028"]];
+ const ch=[1,2,3,4].map(i=>chip(`#quarter/${i}`,"Q"+i,i===q)).concat([chip("#review","Year in review")]);
+ return hdr(`Pause & reflect · Quarter ${q}`,"Quarterly reflection",{chips:ch})+`<div class="g g3">${S.map(([k,t])=>box(t,ta(`${p}.${k}`,"",4))).join("")}
+ ${box("Rate this quarter",`<div class="g g6">${["Health","Work","Relationships","Finances","Growth","Rest"].map((a,i)=>`<div><div style="font:17px var(--serif)">${a}</div>${stars(`${p}.r${i}`)}</div>`).join("")}</div>`+ln(`${p}.note`,"A note to my future self"),"sall")}</div>`}
+function vReview(){const S=[["hi","Highlights of the year"],["proud","Proudest moments"],["hard","Biggest challenges"],["learn","Lessons learned"],["mem","Favorite memories"],["shaped","Books, places & people that shaped me"],["grat","What I'm grateful for"],["next","Into 2028: my word & intentions"]];
+ return hdr("Looking back on 2027","Year in review",{chips:[1,2,3,4].map(i=>chip(`#quarter/${i}`,"Q"+i)).concat([chip("#review","Year in review",true)])})+`<div class="g g2">${S.map(([k,t])=>box(t,ta("rv."+k,"",5))).join("")}</div>`}
+function vNotes(){let n=Math.min(NN,Math.max(1,+V("nt.sel")||1));
+ const sel=`<select class="chip" data-np aria-label="Choose note pages">${Array.from({length:NN},(_,i)=>`<option value="${i+1}"${i+1===n?" selected":""}>Pages ${i*2+1}–${i*2+2}</option>`).join("")}</select>`;
+ const ch=[n>1?`<button class="chip" data-npg="${n-1}">‹ Prev</button>`:"",sel,n<NN?`<button class="chip" data-npg="${n+1}">Next ›</button>`:""].filter(Boolean);
+ const pg=i=>`<div class="np"><div class="ln"><span class="num">${i}</span>${inp(`nt.${i}.t`,"Title")}${inp(`nt.${i}.d`,"","","date")}</div>${ta(`nt.${i}.b`,"Write anything…",16)}</div>`;
+ return hdr("Thoughts & ideas","Notes",{sub:`pages ${n*2-1}–${n*2} of ${NN*2}`,chips:ch})+`<div class="spread">${pg(n*2-1)}${pg(n*2)}</div>`}
+
+// ============================================================ render & fill
+const app=document.getElementById("app");
+function nav(cur){const L=TABS.map(([id,t,c])=>`<a href="#${id==="month"?"month/"+curMonth():id==="day"?"day/"+TODAY:id==="lists"?"reading/1":id==="reflect"?"quarter/1":id}" style="--tc:${c}"${id===cur?' aria-current="page"':""}>${t}</a>`).join("");
+ document.getElementById("lt").innerHTML=L;document.getElementById("mt").innerHTML=L+MONTHS.map((x,i)=>`<a href="#month/${i+1}" style="--tc:#F1ECE2"${cur==="month"&&curMonth()===i+1?' aria-current="page"':""}>${x.slice(0,3)}</a>`).join("");
+ document.getElementById("rt").innerHTML=MONTHS.map((x,i)=>`<a href="#month/${i+1}" style="--tc:${i%2?"#EEE8DC":"#E6ECE0"}"${curMonth()===i+1&&(cur==="month"||cur==="day")?' aria-current="page"':""}>${x.slice(0,3)}</a>`).join("")}
+let routeMonth=parse(TODAY).getMonth()+1;const curMonth=()=>routeMonth;
+function render(keepScroll){const h=location.hash.slice(1)||"home",[r,a]=h.split("/");let html,cur=SUB[r]||"home";const y=scrollY;
+ try{switch(r){
+  case "owner":html=vOwner();break;case "year":html=vYear();break;case "y2028":html=vYear(2028);break;case "dates":html=vDates();break;
+  case "goals":html=vGoals();break;case "vision":html=vVision(Math.min(NV,Math.max(1,+a||1)));break;case "growth":html=vGrowth();break;
+  case "month":routeMonth=Math.min(12,Math.max(1,+a||1));html=vMonth(routeMonth);break;case "plan":routeMonth=Math.min(12,Math.max(1,+a||1));html=vPlan(routeMonth);break;
+  case "day":{let k=a;const d=parse(k);if(isNaN(d)||d.getFullYear()!==YEAR)k=TODAY;routeMonth=parse(k).getMonth()+1;html=vDay(k);break}
+  case "money":html=vMoney();break;case "savings":html=vSavings();break;case "debt":html=vDebt();break;
+  case "reading":html=vReading(Math.min(NR,Math.max(1,+a||1)));break;case "travel":html=vTravel();break;
+  case "quarter":html=vQuarter(Math.min(4,Math.max(1,+a||1)));break;case "review":html=vReview();break;case "notes":html=vNotes();break;
+  default:html=vHome();cur="home"}}catch(e){console.error(e);html=vHome();cur="home"}
+ app.innerHTML=html;nav(cur);fill();
+ const j=document.getElementById("jump");if(j)j.addEventListener("change",()=>{if(j.value)location.hash="day/"+j.value});
+ document.title=(app.querySelector("h1")?.textContent||"Home").trim()+" · 2027 Daily Planner";
+ if(keepScroll)scrollTo(0,y);
+ const on=document.querySelector("#mt a[aria-current]");if(on){const mt=document.getElementById("mt");mt.scrollLeft=on.offsetLeft-mt.clientWidth/2+on.offsetWidth/2}}
+function fill(){app.querySelectorAll("[data-k]").forEach(el=>{if(el===document.activeElement)return;const v=V(el.dataset.k);if(el.type==="checkbox")el.checked=!!v;else el.value=v});
+ app.querySelectorAll("[data-set]").forEach(b=>{const v=V(b.dataset.set),on=b.dataset.m==="lte"?Number(v||0)>=Number(b.dataset.v):String(v)===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ app.querySelectorAll("[data-tog]").forEach(b=>{const on=!!V(b.dataset.tog);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ app.querySelectorAll("textarea.ta").forEach(t=>{if(t.closest(".spread"))return;t.style.height="auto";t.style.height=Math.max(t.scrollHeight+2,t.rows*31+10)+"px"});
+ calc()}
+function calc(){const C=n=>app.querySelector(`[data-calc="${n}"]`),set=(n,t)=>{const e=C(n);if(e)e.textContent=t},w=(n,p)=>{const e=C(n);if(e)e.style.width=Math.max(0,Math.min(100,p))+"%"};
+ const h=location.hash.slice(1),[r,a]=h.split("/");
+ if(r==="plan"){const p=`pl.${routeMonth}`;for(const c of["p","a"]){const g=k=>num(V(`${p}.b${k}${c}`));set("l"+c,money(g("inc")-g("fix")-g("var")-g("sav")-g("debt")))}}
+ if(r==="savings")for(const g of[1,2]){const p=`sv.${g}`;let t=0;for(let i=0;i<12;i++)t+=num(V(`${p}.da${i}`));const tg=num(V(p+".target"));set("svt"+g,money(t));set("svl"+g,tg?`of ${money(tg)} · ${money(Math.max(0,tg-t))} to go`:"saved so far");w("svb"+g,tg?t/tg*100:0)}
+ if(r==="debt"){let start=0,paid=0;const names=[];for(let i=0;i<6;i++){const n=V(`db.n${i}`).trim().toLowerCase(),b=num(V(`db.b${i}`));start+=b;let p=0;for(let j=0;j<20;j++)if(n&&V(`db.pc${j}`).trim().toLowerCase()===n)p+=num(V(`db.pa${j}`));set("dl"+i,n||b?money(Math.max(0,b-p)):"")}
+  for(let j=0;j<20;j++)paid+=num(V(`db.pa${j}`));set("dpaid",money(paid)+" paid");set("drem",start?`of ${money(start)} · ${money(Math.max(0,start-paid))} remaining`:"Add your debts below to see your progress");w("dbar",start?paid/start*100:0)}
+ if(r==="reading"&&C("rdp")){let f=0;for(let n=1;n<=NR;n++)for(let i=0;i<25;i++)if(V(`rd.${n}.e${i}`))f++;const g=num(V("rd.goal"));set("rdp",g?`${f} of ${g} finished`:`${f} finished`);w("rdb",g?f/g*100:0)}
+ if(r==="travel"){let t=0,v=0;for(let i=0;i<10;i++)if(V(`tr.${i}.dest`)){t++;if(V(`tr.${i}.done`))v++}set("trc",t?`${v} of ${t} visited`:"Places you dream of seeing")}}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+
+// ============================================================ events
+document.addEventListener("input",e=>{const el=e.target;if(!el.dataset?.k||mode==="loading")return;setv(el.dataset.k,el.type==="checkbox"?el.checked:el.value);
+ if(el.tagName==="TEXTAREA"&&el.classList.contains("ta")&&!el.closest(".spread")){el.style.height="auto";el.style.height=Math.max(el.scrollHeight+2,el.rows*31+10)+"px"}calc()});
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.dataset?.np!==undefined){setv("nt.sel",el.value);render();scrollTo(0,0);return}
+ if(el.id==="rsf"&&el.files?.[0]){el.files[0].text().then(t=>{try{const o=JSON.parse(t);if(!o||o.app!==APP_ID||!validData(o.data))throw Error("Choose a backup file from this planner.");
+   dlg(`<h2>Restore this backup?</h2><p>Your current entries will be replaced by the backup from ${esc(String(o.saved||"").slice(0,10))}.</p><div class="row"><button class="tb" data-dlg="close">Cancel</button><button class="tb p" data-dlg="restore">Restore</button></div>`);pendingRestore=o.data}
+  catch(x){document.getElementById("rsm").textContent=x.message||"That file isn't a backup from this planner."}});el.value="";return}
+ if(el.dataset?.img&&el.files?.[0]){shrink(el.files[0]).then(u=>{setv(el.dataset.img,u);render(true)}).catch(()=>tip("That photo couldn't be added. Try a JPEG or PNG."))}});
+let pendingRestore=null;
+// lined writing areas behave like paper: clicking any empty line puts the cursor on that line
+function toLine(t,clientY){const cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight)||31,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,r=t.getBoundingClientRect();
+ const line=Math.floor((clientY-r.top-pt+t.scrollTop)/lh);if(line<0)return;
+ const c=document.createElement("textarea");c.className=t.className;c.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;flex:none;min-height:0;height:0;width:${t.clientWidth}px;overflow:hidden`;c.value=t.value;document.body.appendChild(c);const contentH=c.scrollHeight;c.remove();
+ const have=t.value?Math.max(1,Math.round((contentH-pt-pb)/lh)):1;
+ if(line>=have){t.value+="\n".repeat(line-have+1);t.setSelectionRange(t.value.length,t.value.length);t.dispatchEvent(new Event("input",{bubbles:true}))}}
+document.addEventListener("pointerup",e=>{const t=e.target;if(t.tagName==="TEXTAREA"&&t.classList.contains("ta")&&mode!=="loading"&&t.selectionStart===t.selectionEnd){const y=e.clientY;requestAnimationFrame(()=>{if(document.activeElement===t)toLine(t,y)})}});
+function shrink(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL("image/jpeg",.78))};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.dlg){const a=b.dataset.dlg;closeDlg();if(a==="local")startLocal();if(a==="restore"&&pendingRestore){const old=new Set(Object.keys(st).map(grp));st={...pendingRestore};Object.keys(st).forEach(k=>old.add(grp(k)));old.forEach(g=>dirty.add(g));queue();pendingRestore=null;render();tip("Backup restored.")}return}
+ if(mode==="loading"&&!b.dataset.act)return;
+ if(b.dataset.set){const k=b.dataset.set,v=V(k);let nv=b.dataset.m==="lte"?Number(b.dataset.v):b.dataset.v;if(String(v)===String(nv))nv=b.dataset.m==="lte"?nv-1:"";setv(k,nv||"");fill();return}
+ if(b.dataset.tog){setv(b.dataset.tog,!V(b.dataset.tog));fill();return}
+ if(b.dataset.clr){setv(b.dataset.clr,"");render(true);return}
+ if(b.dataset.npg){setv("nt.sel",b.dataset.npg);render();scrollTo(0,0);return}
+ const act=b.dataset.act;
+ if(act==="print"||act==="pdf"){if(EMBED){printable();return}if(act==="pdf")tip("In the print window, choose “Save as PDF” as the destination.");setTimeout(doPrint,act==="pdf"?1200:0)}
+ if(act==="dl"){flush();saveFile(`2027 Daily Planner backup ${ymd(new Date())}.json`,JSON.stringify(backup()),"application/json","Your planner was downloaded as a backup file. Use Restore from file on the Home page to load it on any device.")}});
+let tipT=0;function tip(t){const el=document.getElementById("tip");el.textContent=t;el.style.display="block";clearTimeout(tipT);tipT=setTimeout(()=>el.style.display="none",4500)}
+function dlg(h){document.getElementById("dlg").innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div>${h}</div></div>`}
+function closeDlg(){document.getElementById("dlg").innerHTML=""}
+const EMBED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+async function saveFile(name,data,type,msg){if(!dlCap&&window.claude?.use){try{dlCap=await claude.use("downloads")}catch(e){}}
+ if(dlCap){try{await dlCap.save({filename:name,data:new Blob([data],{type})});tip(msg)}catch(e){tip(e?.code==="declined"?"The download was cancelled.":"The download didn't finish. Please try again.")}return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);tip(msg)}
+function printable(){const src=app,clone=src.cloneNode(true);const si=src.querySelectorAll("input,textarea,select"),ci=clone.querySelectorAll("input,textarea,select");
+ si.forEach((el,i)=>{const c=ci[i];if(el.tagName==="TEXTAREA"){c.textContent=el.value;c.style.height=Math.max(el.scrollHeight,el.offsetHeight)+"px"}else if(el.tagName==="SELECT")[...c.options].forEach((o,j)=>o.toggleAttribute("selected",j===el.selectedIndex));else if(el.type==="checkbox")c.toggleAttribute("checked",el.checked);else c.setAttribute("value",el.value)});
+ clone.querySelectorAll(".navb,input[type=file],.add").forEach(x=>x.remove());
+ const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n").replace(/<\//g,"<\\/");const title=(src.querySelector("h1")?.textContent||"Page").trim();
+ const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · 2027 Daily Planner</title><link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"><style>${css}body{background:#fff}.page{min-height:0;box-shadow:none}</style></head><body><main class="page"><div id="app">${clone.innerHTML}</div></main><script>addEventListener("load",()=>setTimeout(()=>print(),600))<\/script></body></html>`;
+ saveFile(`${title.replace(/[^A-Za-z0-9 ]+/g,"").trim()||"Page"} - 2027 Daily Planner.html`,html,"text/html","Page downloaded. Open the file and it opens the print window, where you can print or choose Save as PDF.")}
+function fitTA(){app.querySelectorAll("textarea").forEach(t=>{t.dataset.h=t.style.height;t.style.height=t.scrollHeight+"px"})}
+function unfitTA(){app.querySelectorAll("textarea").forEach(t=>{if(t.dataset.h!==undefined)t.style.height=t.dataset.h})}
+function doPrint(){flush();fitTA();try{window.print()}catch(e){tip("Printing isn't available here. Open the planner in its own browser tab to print.")}setTimeout(unfitTA,600)}
+addEventListener("beforeprint",fitTA);addEventListener("afterprint",unfitTA);
+addEventListener("beforeunload",()=>{if(dirty.size)flush()});
+
+status("Opening your planner…");app.classList.add("wait");render();connect();
+}
+</script>
+</body>
+</html>
